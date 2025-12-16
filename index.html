@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Parallax Effect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #3c3c3c;
+            overflow: hidden;
+        }
+
+
+        .svg {
+            position: absolute;
+            scale: 0.187;
+            margin-left: -247px;
+            margin-top: -528px;
+        }
+
+        .fundo {
+            width: 500px;
+        }
+
+    </style>
+</head>
+<body>
+
+        
+        <img class="svg" src="banner-teste.svg">
+        <img class="fundo" src="mockup.webp">
+
+        <!-- Header fixo -->
+        <div class="header">
+            
+        </div>
+
+   
+
+
+    <script>
+        const layers = document.querySelectorAll('.layer');
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        // Parallax effect em toda a página
+        document.addEventListener('mousemove', (e) => {
+            
+            // Mouse position relative to window center
+            mouseX = (e.clientX - window.innerWidth / 2) / window.innerWidth;
+            mouseY = (e.clientY - window.innerHeight / 2) / window.innerHeight;
+
+            // Apply parallax to each layer
+            layers.forEach(layer => {
+                const speed = parseFloat(layer.getAttribute('data-speed'));
+                const moveX = mouseX * 55 * speed;
+                const moveY = mouseY * 55 * speed;
+                
+                layer.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
